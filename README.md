@@ -1,8 +1,10 @@
 # Todo API
-REST API для управления списком задач. Тестовое задание для Effective Mobile.
 ![PHP Version](https://img.shields.io/badge/PHP-8.4-blue)
 ![Laravel Version](https://img.shields.io/badge/Laravel-11-red)
 ![SQLite](https://img.shields.io/badge/Database-SQLite-green)
+
+REST API для управления списком задач. Тестовое задание для Effective Mobile.
+
 ##  Технологии
 - PHP 8.4
 - Laravel 11
@@ -33,29 +35,29 @@ php artisan serve
 | PUT | `/api/tasks/{id}` | Обновить задачу |
 | DELETE | `/api/tasks/{id}` | Удалить задачу |
 
-##Примеры запросов
+## Примеры запросов
 
-###Создание задачи
+### Создание задачи
 ```bash
 curl -X POST http://127.0.0.1:8000/api/tasks \
   -H "Content-Type: application/json" \
   -d '{"title":"Моя задача","description":"Описание","status":"pending"}'
 ```
-###Получение всех задач
+### Получение всех задач
 ```bash
 curl http://127.0.0.1:8000/api/tasks
 ```
-###Обновление задачи
+### Обновление задачи
 ```bash
 curl -X PUT http://127.0.0.1:8000/api/tasks/1 \
   -H "Content-Type: application/json" \
   -d '{"status":"completed"}'
 ```
-###Удаление задачи
+### Удаление задачи
 ```bash
 curl -X DELETE http://127.0.0.1:8000/api/tasks/1
 ```
-##Статусы задач
+## Статусы задач
 
 | Статус | Описание |
 |--------|----------|
@@ -63,7 +65,7 @@ curl -X DELETE http://127.0.0.1:8000/api/tasks/1
 | `in_progress` | В процессе выполнения |
 | `completed` | Выполнено |
 
-##Коды ответов
+## Коды ответов
 | Код | Описание |
 |-----|----------|
 | 200 | Успешно |
@@ -71,8 +73,8 @@ curl -X DELETE http://127.0.0.1:8000/api/tasks/1
 | 404 | Не найдено |
 | 422 | Ошибка валидации |
 
-##Ответы сервера
-###Успешное создание (201 Created)
+## Ответы сервера
+### Успешное создание (201 Created)
 ```json
 {
   "id": 1,
@@ -83,7 +85,7 @@ curl -X DELETE http://127.0.0.1:8000/api/tasks/1
   "updated_at": "2026-03-27T13:34:33.000000Z"
 }
 ```
-###Ошибка валидации (422 Unprocessable Entity)
+### Ошибка валидации (422 Unprocessable Entity)
 ```json
 {
   "errors": {
@@ -91,7 +93,7 @@ curl -X DELETE http://127.0.0.1:8000/api/tasks/1
   }
 }
 ```
-###Задача не найдена (404 Not Found)
+### Задача не найдена (404 Not Found)
 ```json
 {
   "message": "Task not found"
